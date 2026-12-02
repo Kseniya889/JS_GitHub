@@ -1,0 +1,169 @@
+/* =====HERO===== */
+.hero {
+  background-color: var(--color-primary-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .container-m {
+  display: flex;
+  align-items: center;
+  padding-block: 100px;
+  column-gap: 25px;
+}
+
+.hero__title {
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.02em;
+
+  font-size: clamp(54px, 42.571px + 1.488vw, 64px);
+}
+
+.hero__img {
+  /* 1920 (контейнер 1480) - 824px = 55,68%
+  1440 (контейнер 1376)- 685 = 49,78%
+  1152 (контейнер 1088) - 526 = 48,35%
+  768 (728) - 551 = 75,69%
+  320 (288) -286 = 99,31%*/
+
+  width: 50%; /* На 1440 це 685/1376 ≈ 50% */
+  aspect-ratio: 1.5; /* це 685/456 (≈1,502) */
+}
+
+.btn--hero {
+  height: 63px;
+  padding: 20px 20px;
+
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.hero__element {
+  position: absolute;
+  background: url(../images/svg/hero_element.svg) center/100% 100% no-repeat;
+  width: 138%;
+  /* width element/width hero section 
+  1989/1440*100 */
+  height: 66%;
+  /*height element/height hero section 
+  433.11/656.39*100
+   */
+  top: 23%;
+  /* y element / height hero section 
+  152.25/656.39*100 */
+  z-index: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  /* left: 50% ставить лівий край елемента в центр Hero.
+  translateX(-50%) зсуває його назад на половину власної ширини. У transform відсотки рахуються від самого елемента, а не від батька.
+
+  Так елемент центрується незалежно від ширини. */
+  opacity: 0.5;
+}
+/* ============== */
+
+@media (min-width: 1920px) {
+  .hero__img {
+    width: 56%; /* 824 від 1480 (ширина контенту на 1920) */
+  }
+
+  .hero .container-m {
+    padding-block: 140px;
+  }
+}
+
+@media (max-width: 1220px) {
+  .hero__img {
+    width: 48.35%; /* 526 від 1088 (ширина контенту на 1152) */
+  }
+
+  .hero .container-m {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 912px) {
+  .hero .container-m {
+    padding-block: 140px 100px;
+    flex-direction: column;
+    text-align: center;
+    row-gap: 100px;
+  }
+
+  .hero__descr {
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__title {
+    font-size: clamp(36px, 23.143px + 4.018vw, 54px);
+    max-width: 13.02em;
+    /* 768
+    нижня межа width, де слово ще одне переновиться на другу строку - 428px, fz = 40.34px
+    верхня межа width, де заголовок стає в одну строку -  833px, fz = 54px
+    (833/54)+(428/40.34)/2=(15.43 + 10.61)/2 = 26.04/2= 13,02em
+    max-width:13,02em */
+  }
+
+  .hero__img {
+    width: 75.69%; /* 551 від 728 (ширина контенту на 768) */
+  }
+
+  .btn--hero {
+    height: 70px;
+    padding: 20px 40px;
+
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.67;
+  }
+
+  .hero__element {
+    background-image: url(../images/svg/hero_element_768.svg);
+    width: 100%;
+    height: 66%;
+    /* 694/1051*100 */
+    top: 9.13%;
+    /* y element / height hero section 
+  95,96/1051*100 */
+    z-index: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    /* left: 50% ставить лівий край елемента в центр Hero.
+    translateX(-50%) зсуває його назад на половину власної ширини. У transform відсотки рахуються від самого елемента, а не від батька.
+
+    Так елемент центрується незалежно від ширини. */
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 320px) {
+  .hero .container-m {
+    padding-block: 80px;
+  }
+
+  .hero__img {
+    width: 99.31%;
+    /* 320 (288) -286 = 99,31% */
+  }
+
+  .hero__element {
+    background-image: url(../images/svg/hero_element_320.svg);
+    width: 384%;
+    /* 1230/320*100 */
+    height: 109%;
+    /* 889/813*100 */
+    top: -13.56%;
+    /* y element / height hero section 
+    -190.21+80/813*100 */
+    z-index: 0;
+    left: -124%;
+    /* -414+16/320 */
+    transform: none;
+
+    opacity: 0.2;
+  }
+}

@@ -1,0 +1,152 @@
+/* =====WORK-EVERYWHERE===== */
+.work-everywhere {
+  background-color: var(--color-primary-dark);
+  padding: 140px 0;
+  position: relative;
+
+  overflow-x: clip;
+}
+
+.work-everywhere__descr {
+  align-items: center;
+  text-align: center;
+
+  position: relative;
+  z-index: 1;
+}
+
+.work-everywhere__title {
+  line-height: normal;
+  font-size: clamp(36px, 25.73px + 3.21vw, 72px);
+}
+
+.work-everywhere__title::after {
+  background: url(../images/svg/we_textunderline.svg) center/100% 100% no-repeat;
+  width: 4.361em;
+  height: 0.333em;
+  /* left: 763.5px; */
+  left: calc(50% + 3.215em);
+  /* 1064(ширина текстового блоку)/2=532px
+    x=763.5px
+    763.5-532=231.5/72=3.215em */
+  top: calc(100% - 0.353em);
+}
+
+.work-everywhere__subtitle {
+  max-width: 1064px;
+}
+
+.work-everywhere__element {
+  position: absolute;
+  background: url(../images/svg/we_element.svg) center/100% 100% no-repeat;
+  width: 844px;
+  height: 837px;
+  left: -582px;
+  top: -184px;
+  z-index: 0;
+}
+
+/* ========================= */
+
+@media (min-width: 1920px) {
+  .work-everywhere__element {
+    left: -342px;
+  }
+}
+
+@media (max-width: 1220px) {
+  .work-everywhere__title {
+    text-align: left;
+  }
+
+  .work-everywhere__descr {
+    align-items: start;
+    max-width: 650px;
+  }
+
+  .work-everywhere__element {
+    display: none;
+  }
+
+  .work-everywhere__title {
+    max-width: 10.156em;
+  }
+
+  .work-everywhere__title::after {
+    background-image: url(../images/svg/we_textunderline_1152.svg);
+
+    width: 4.75em;
+    height: 1.712em;
+    left: 5.594em;
+    top: 0.85em;
+  }
+}
+
+@media (max-width: 912px) {
+  .work-everywhere__descr {
+    align-items: start;
+    text-align: left;
+    max-width: 604px;
+  }
+
+  .work-everywhere__title {
+    max-width: 11.9em;
+  }
+
+  .work-everywhere__title::after {
+    background-image: url(../images/svg/we_textunderline_768.svg);
+
+    width: 4.333em;
+    height: 0.845em;
+    left: -0.093em;
+    top: 1.776em;
+  }
+
+  .work-everywhere__element {
+    display: block;
+    width: 844px;
+    height: 837px;
+    left: -506px;
+    top: -130px;
+  }
+}
+
+@media (max-width: 520px) {
+  .work-everywhere__title {
+    max-width: 10.156em;
+  }
+
+  .work-everywhere__title::after {
+    background-image: url(../images/svg/we_textunderline_1152.svg);
+
+    width: 4.75em;
+    height: 1.712em;
+    left: 5.594em;
+    top: 0.85em;
+  }
+}
+
+@media (max-width: 399px) {
+  .work-everywhere__title::after {
+    background-image: url(../images/svg/we_textunderline_320.svg);
+    width: 7.611em;
+    height: 1.453em;
+    left: 0;
+    top: 3.166em;
+  }
+
+  .work-everywhere__element {
+    display: none;
+  }
+
+  .btn--work-everywhere {
+    font-size: 18px;
+    line-height: 1.67;
+    font-weight: 400;
+    height: 70px;
+  }
+
+  .work-everywhere {
+    padding-top: 100px;
+  }
+}

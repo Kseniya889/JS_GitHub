@@ -1,0 +1,293 @@
+/* =====CLIENTS===== */
+
+.clients {
+  padding-block: 140px;
+}
+
+.clients .container-m {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  row-gap: 60px;
+}
+
+/* .clients__accent {
+  position: relative;
+  white-space: nowrap;
+} */
+
+.clients__accent::after {
+  content: "";
+  position: absolute;
+  background: url(../images/svg/clnts_textunderline.svg) center/100% 100% no-repeat;
+  width: 2.77em;
+  /* 193.58/70 */
+  height: 0.68em;
+  /* 47.67px/70 */
+  left: -0.86em;
+  /* figma x для підкреслення = 864,55px, 
+  $0.querySelector('span').getBoundingClientRect().left для h2 = 924.66px;
+  864.55-924.66 = -60.21
+  font-size=70px;
+  -60.21/70=-0.86em */
+  top: 0.43em;
+  /* 30.05/70 */
+  z-index: -1;
+}
+
+.clients__title {
+  text-align: center;
+  font-size: 70px;
+}
+
+.clients__title-tablet {
+  display: none;
+}
+
+.clients__content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 32px;
+}
+
+.clients-card {
+  padding: 60px 24px;
+  background-color: var(--color-primary-blue);
+  color: var(--color-secondary-light);
+  border-radius: 10px;
+}
+
+.clients-card--active {
+  background: var(--color-secondary-light);
+  box-shadow: 15px 10px 50px rgba(0, 0, 0, 0.1);
+  color: currentColor;
+}
+
+.clients-card__img {
+  margin-bottom: 32px;
+  width: 86px;
+  aspect-ratio: 1.4;
+}
+
+.profile {
+  padding-top: 60px;
+  border-top: 1px solid var(--color-secondary-light);
+  display: flex;
+  column-gap: 42px;
+}
+
+.clients-card--active .profile {
+  border-top: 1px solid var(--color-secondary-dark);
+}
+
+.profile__photo {
+  border-radius: 50%;
+  align-self: center;
+}
+
+.profile__descr {
+  display: flex;
+  flex-direction: column;
+  row-gap: 15px;
+}
+
+.profile__username {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--color-secondary-dark);
+}
+
+.profile__position {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.clients__slider {
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+  justify-content: center;
+}
+
+.clients__dot {
+  border-radius: 50%;
+  width: 12px;
+  aspect-ratio: 1;
+  background-color: var(--color-primary-blue);
+  border: none;
+  cursor: pointer;
+}
+
+.clients__dot--active {
+  background-color: var(--color-primary-dark);
+}
+
+/* ================= */
+
+@media (min-width: 1920px) {
+  .clients__accent::after {
+    background-image: url(../images/svg/clnts_textunderline_1920.svg);
+    width: 3.69em;
+    /* 257.97/70 */
+    height: 0.68em;
+    /* 47.67px/70 */
+    left: -0.21em;
+    /* figma x для підкреслення = 1152px, 
+    $0.querySelector('span').getBoundingClientRect().left для h2 = 1166.375px;
+    1152-1166,375 = -14,38
+    font-size=70px;
+    -14,38/70=-0.21em */
+    top: 0.43em;
+    /* 30.05/70 */
+  }
+}
+
+@media (max-width: 1152px) {
+  .clients__accent::after {
+    background-image: url(../images/svg/clnts_textunderline.svg);
+    width: 2.2em;
+    height: 0.72em;
+    left: -1.297em;
+    /* figma x для підкреслення = 691.56px, 
+    $0.querySelector('span').getBoundingClientRect().left для h2 = 782.375px;
+    691.56 - 782.375 = -90.82px
+    font-size=70px;
+  - 90.82/70=-1.297em */
+    top: 0.58em;
+  }
+}
+
+@media (max-width: 1114px) {
+  .clients__title-tablet {
+    display: block;
+    text-align: center;
+  }
+
+  .clients__title {
+    display: none;
+  }
+
+  .clients__accent::after {
+    background-image: url(../images/svg/clnts_textunderline_768.svg);
+    width: 4.27em;
+    height: 0.59em;
+    left: -0.25em;
+    /* 1. figma x для підкреслення = 365.67px, 
+     2. $0.querySelector('span').getBoundingClientRect().left для h2 = 379,05px;
+      п.1 - п.2 = __px
+      365.67 - 379,05 =-13,38px
+    font-size=54px;
+    -13,38/54=-0,25em */
+
+    top: 0.71em;
+    /* top (y) element: 178.47px;
+    top (y) h2: 140px;
+    y y element - у h2 - = __px
+    178.47 - 140= 38.47px
+    38.47/54=0,71em */
+  }
+
+  .clients__content {
+    display: flex;
+    column-gap: 32px;
+    padding-block: 60px;
+    margin-block: -60px;
+    overflow-x: scroll;
+    scrollbar-width: none;
+
+    margin-inline: calc(var(--container-padding-x) * (-1));
+    padding-inline: var(--container-padding-x);
+  }
+
+  .clients__content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .clients-card {
+    width: min(341px, 100%);
+    flex-shrink: 0;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 373px) {
+  .clients {
+    padding-block: 100px;
+  }
+
+  .clients__title-tablet {
+    display: none;
+  }
+
+  .clients__title {
+    display: block;
+    text-align: center;
+
+    font-size: 40px;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .clients__accent::after {
+    background-image: url(../images/svg/clnts_textunderline_320.svg);
+    width: 2.99em;
+    height: 0.65em;
+    left: -2.27em;
+    /* 1. figma x для підкреслення = 83px, 
+    2. $0.querySelector('span').getBoundingClientRect().left для h2 = 173.9px;
+    п.1 - п.2 = __px
+    83 - 173.9 =-90,9px
+    font-size=40px;
+    -90.9/40=-2.27em */
+
+    top: 0.49em;
+    /* top (y) element: 171.42px;
+    top (y) h2: 100px;
+    y y element - у h2 - = __px
+    171.42 - 100= 71,42 - 52 (fz 40 * line-height 1.3) = 19.42px
+    19.42/40=0.49em */
+  }
+
+  .profile {
+    padding-top: 40px;
+    flex-direction: column;
+    row-gap: 24px;
+  }
+
+  .profile__username {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .profile__position {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.67;
+    letter-spacing: -0.02em;
+  }
+
+  .profile__photo {
+    align-self: flex-start;
+  }
+
+  .clients-card {
+    width: 100%;
+  }
+
+  .clients-card__subtitle {
+    margin-bottom: 40px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .clients-card__img {
+    width: 56px;
+    aspect-ratio: 1.4;
+  }
+}

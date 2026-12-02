@@ -1,0 +1,62 @@
+/* =====SPONSORS===== */
+.sponsors {
+  /* padding-block: 140px; */
+  padding-block: clamp(80px, 37.143px + 13.393vw, 140px);
+}
+
+.sponsors .container-m {
+  display: flex;
+  flex-direction: column;
+  row-gap: 100px;
+}
+
+.sponsors__title {
+  text-align: center;
+}
+
+.sponsors__accent {
+  position: relative;
+  white-space: nowrap;
+}
+
+.sponsors__accent::after {
+  content: "";
+  position: absolute;
+  background: url(../images/svg/spnsr_textunderline.svg) center/100% 100% no-repeat;
+  width: 4.7em;
+  height: 0.59em;
+  left: 0;
+  top: 0.91em;
+  z-index: -1;
+}
+
+.sponsors__list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sponsors__logo {
+  display: block;
+  height: auto;
+}
+
+.sponsors__logo--microsoft {
+  width: clamp(213px, 160.2px + 16.5vw, 287px);
+}
+
+.sponsors__logo--slack {
+  width: clamp(192px, 129.3px + 19.6vw, 280px);
+}
+
+.sponsors__logo--google {
+  width: clamp(139.5px, 88.46px + 15.95vw, 211px);
+}
+/* ================== */
+
+@media (max-width: 998px) {
+  .sponsors__list {
+    flex-direction: column;
+    row-gap: 100px;
+  }
+}

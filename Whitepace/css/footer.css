@@ -1,0 +1,227 @@
+/* =====FOOTER===== */
+
+/*-----footer-top----- */
+
+.footer {
+  background-color: var(--color-primary-dark);
+}
+
+.footer__top {
+  padding-top: clamp(4.444rem, -2.222rem + 15.625vw, 7.778rem); /*top: 1152 - 140, 768 - 80*/
+  padding-bottom: clamp(3.722rem, 9.222rem + -8.594vw, 5.556rem); /*bottom: 1152 -67, 768 - 100*/
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 3.6rem; /*65px/18*/
+  align-items: center;
+}
+
+.footer__info {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.83rem; /*15px*/
+  max-width: 240px;
+}
+
+.footer__descr {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.67;
+  letter-spacing: -0.02em;
+  color: var(--color-secondary-off-white);
+}
+
+.footer__logo img {
+  width: clamp(10.611rem, 37.444rem + -41.927vw, 19.556rem);
+  /*768 - 352px, 1152 - 191px*/
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* column-gap: 5.556rem; 100px */
+  column-gap: clamp(2.222rem, -11.111rem + 20.833vw, 5.556rem); /*1152 -40px, 1440 - 100px*/
+  white-space: nowrap;
+}
+
+.footer__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 1.278rem; /*23px*/
+
+  max-width: 259px;
+  margin-left: 1.94rem; /*35px*/
+}
+
+.footer__cta-title {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+.footer__nav-column {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.83rem; /*15px*/
+}
+
+.footer__nav-title {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.footer__nav-item {
+  padding-bottom: 0.83rem; /*15px*/
+}
+
+.footer__cta-button {
+  padding-inline: 2.22rem; /* 40px*/
+  height: 3.33rem; /*60px*/
+
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.footer__link--active {
+  color: var(--color-secondary-yellow);
+}
+/* ------------------- */
+
+@media (max-width: 1050px) {
+  .footer__top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: clamp(4.444rem, 3.651rem + 4.464vw, 5.556rem); /*768 -100px, 320 - 80px*/
+  }
+
+  .footer__cta {
+    max-width: 201px;
+  }
+
+  .footer__cta-descr {
+    text-wrap: balance;
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-direction: column;
+    row-gap: clamp(4.444rem, 3.651rem + 4.464vw, 5.556rem); /*768 -100px, 320 - 80px*/
+  }
+
+  .footer__cta {
+    margin: 0;
+  }
+
+  .footer__logo img {
+    width: clamp(10.611rem, 4.222rem + 35.938vw, 19.556rem);
+    /*768 - 352px, 320 - 191px*/
+  }
+
+  .footer__info {
+    width: 100%;
+    max-width: 486px;
+  }
+}
+
+@media (max-width: 750px) {
+  .footer__top {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer__info,
+  .footer__cta {
+    align-items: center;
+  }
+}
+
+/*----footer-bottom---- */
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-bottom: 1.78rem; /*32px*/
+
+  border-top: 1px solid var(--color-secondary-muted-blue);
+  padding-top: 1.83rem; /*33px*/
+}
+
+.footer__left,
+.footer__legal {
+  display: flex;
+  align-items: center;
+  column-gap: 3.33rem; /*60px*/
+  white-space: nowrap;
+}
+
+.footer__language-link {
+  display: flex;
+  column-gap: 0.33rem; /*6px*/
+  align-items: center;
+}
+
+.footer__language-link::before {
+  content: "";
+  background: url(../images/svg/fb_language.svg) center no-repeat;
+  width: 19px;
+  aspect-ratio: 1;
+}
+
+.footer__language-link::after {
+  content: "";
+  background: url(../images/svg/chevron_down.svg) center no-repeat;
+  width: 20px;
+  height: 14px;
+}
+
+.footer__socials {
+  display: flex;
+  /* align-items: center; */
+  column-gap: 1.78rem; /*32px*/
+}
+/* ----------------- */
+@media (max-width: 1024px) {
+  .footer__bottom {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .footer__left {
+    flex-basis: 100%;
+    border-bottom: 1px solid var(--color-secondary-muted-blue);
+    padding-bottom: 20px;
+    /* задає початковий розмір Flex-елемента, який дорівнює 100% доступного розміру батьківського Flex-контейнера по головній осі.
+Простіше: елемент намагається зайняти всю ширину контейнера, якщо flex-direction: row */
+  }
+
+  .footer__socials {
+    padding-top: 20px;
+  }
+
+  .footer__left,
+  .footer__legal {
+    column-gap: 50px; /*px*/
+  }
+}
+
+@media (max-width: 750px) {
+  .footer__bottom {
+    justify-content: center;
+  }
+
+  .footer__left,
+  .footer__legal {
+    flex-direction: column;
+    row-gap: 20px;
+  }
+}
+
+/* ================ */

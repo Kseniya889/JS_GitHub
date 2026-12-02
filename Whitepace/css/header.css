@@ -1,0 +1,94 @@
+/* =====HEADER===== */
+
+.header {
+  background-color: var(--color-primary-dark);
+  color: var(--color-secondary-light);
+}
+
+.header .container-m {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 92px;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 76px;
+}
+
+.header__buttons {
+  display: flex;
+  gap: 24px;
+}
+
+.header__list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__item {
+  font-family: var(--font-secondary);
+}
+
+.header__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__link::after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 4px;
+  background: url(../images/svg/chevron_down.svg) center/contain no-repeat;
+}
+
+/* ================ */
+
+/* ======header__burger====== */
+.header__burger {
+  display: none;
+  width: 42px;
+}
+
+.header__burger-line {
+  height: 2px;
+  background-color: var(--color-secondary-light);
+}
+/* ========================= */
+
+@media (max-width: 1220px) {
+  .header__nav {
+    display: none;
+  }
+
+  .header__burger {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px; /* 12 (відстань між осями) − 2 (товщина лінії)*/
+  }
+
+  .header__actions {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header__buttons {
+    display: none;
+  }
+
+  .header .container-m {
+    height: 66px;
+  }
+}
+
+@media (max-width: 320px) {
+  .header .container-m {
+    height: 56px;
+  }
+}

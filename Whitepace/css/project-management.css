@@ -1,0 +1,119 @@
+/* =====PROJECT-MANAGEMENT===== */
+
+.project-management {
+  /* padding: 140px 0 100px; */
+  padding-block: clamp(4.444rem, 3.492rem + 5.357vw, 7.778rem) 5.55rem;
+  position: relative;
+  isolation: isolate; /* Завдяки isolation: isolate декоративний елемент із від'ємним z-index залишається позаду вмісту .hero, але не провалюється за межі контексту накладання батьківського елемента. */
+  overflow-x: clip;
+}
+
+.project-management__element {
+  position: absolute;
+  background: url(../images/svg/pm_element.svg) center/contain no-repeat;
+  width: 39.55%; /*569,54/1440*100*/
+  aspect-ratio: 1.3; /*569,54/440,35*/
+  left: -24.39%; /*-351,3/1440*100*/
+  top: 0;
+  z-index: -1;
+  opacity: 0.2;
+  pointer-events: none;
+
+  /* pointer-events: none; — це CSS-властивість, яка вимикає реакцію елемента на дії миші або вказівника.
+  Простими словами: елемент залишається видимим, але миша ніби його не помічає. */
+}
+
+.project-management .container-m {
+  display: flex;
+  align-items: center;
+  /* 32px на 1152 → 60px на 1920 */
+  gap: clamp(1.778rem, -0.556rem + 3.646vw, 3.333rem);
+}
+
+.project-management__descr {
+  flex: 1 1 0; /* ділить місце з картинкою */
+  max-width: 672px;
+
+  display: flex;
+  align-items: start;
+}
+
+.project-management__img {
+  flex: 1.1 1 0;
+  max-width: 748px;
+  aspect-ratio: 1.6; /*719/448*/
+  /* width img/width project-management__descr
+1440: 719/657 = 1,09
+1920: 748/672 = 1,11
+1152: 527.74/528 =0,999 */
+
+  /* width: 52.25%; */
+  /* 719 (width img)/1376 (container section) * 100 */
+  /* aspect-ratio: 1.6; */
+  /* 719/448=1.6 */
+}
+
+.project-management__title {
+  font-size: clamp(2rem, 1.429rem + 3.214vw, 4rem); /* Один плавний розмір на всі екрани: 36px на 320 → 72px на 1440 */
+}
+
+.project-management__accent::after {
+  content: "";
+  position: absolute;
+  background: url(../images/svg/pm_textunderline.svg) center/100% 100% no-repeat;
+
+  inset: calc(100% - 0.4em) 0 auto; /* top | left+right | bottom */
+  /* right: 0;
+  left: 0;
+  top: calc(100% - 0.4em); 0,4 підібрала в девтулс) */
+  height: 0.51em; /*36.76/72*/
+  z-index: -1;
+}
+
+/* ============================ */
+
+@media (min-width: 1920px) {
+  .project-management__img {
+    aspect-ratio: 710 / 661;
+  }
+
+  .project-management__element {
+    width: 33.5rem; /*603/18*/
+    aspect-ratio: 1.34;
+    left: calc(50% - 62.33rem);
+    /* 1480(container)/2=740px
+    x element figma = -382.13px
+    740+382 = 1122px/18=62.33rem */
+    top: 14.7rem; /* 265/18 */
+  }
+}
+
+@media (max-width: 900px) {
+  .project-management .container-m {
+    flex-direction: column;
+    text-align: center;
+    row-gap: 3.33rem; /* 60px */
+  }
+
+  .project-management__descr,
+  .project-management__img {
+    flex: none;
+  }
+
+  .project-management__descr {
+    max-width: none;
+    align-items: center;
+  }
+
+  .project-management__img {
+    width: 100%;
+    max-width: 561px;
+  }
+
+  .project-management__element {
+    background-image: url(../images/svg/pm_element_768.svg);
+    width: 46.35%; /*356/768*100*/
+    left: -22.65%; /*-174/768*100*/
+    top: 1.77rem; /*31.86/18*/
+  }
+}

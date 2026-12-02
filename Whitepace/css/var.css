@@ -1,0 +1,89 @@
+:root {
+  --color-primary-dark: #043873;
+  --color-primary-blue: #4f9cf9;
+  --color-secondary-yellow: #ffe492;
+  --color-secondary-blue: #a7cefc;
+  --color-secondary-light-blue: #c4defd;
+  --color-secondary-light: #fff;
+  --color-secondary-dark: #212529;
+  --color-secondary-off-white: #f7f7ee;
+  --color-secondary-muted-blue: #2e4e73;
+  --font-main: "Inter", sans-serif;
+
+  --font-secondary: "DM Sans", sans-serif;
+
+  --font-third: "Montserrat", sans-serif;
+
+  --container-width-m: 1544px;
+  /* 1480+32*2 (падінги) */
+  --container-padding-x: 32px;
+}
+
+@media (max-width: 912px) {
+  :root {
+    --container-padding-x: clamp(0.889rem, 0.254rem + 3.571vw, 1.778rem);
+    /* slope=(32-16)/(768-320)=16/448=0.0357*100=3.57vw
+    intercept =16-0.0357*320= 16-11.424=4.58px/18=0.254em */
+
+    /* --container-padding-x: 20px; */
+  }
+}
+
+/* @media (max-width: 373px) {
+  :root {
+    --container-padding-x: 16px;
+  }
+} */
+
+/*
+@media (min-width: 1920px) {}
+
+@media (max-width: 1220px) {}
+
+@media (max-width: 1114px) {}
+
+@media (max-width: 912px) {}
+
+@media (max-width: 768px) {} 
+
+@media (max-width: 700px) {} 
+
+@media (max-width: 520px) {}
+
+@media (max-width: 452px) {}
+
+@media (max-width: 399px) {}
+
+@media (max-width: 373px) {}
+*/
+
+
+
+
+
+
+
+/* 
+
+
+.choose-plan__title::after {
+    width: em; 
+    height: em; 
+    left: calc(50% - em); 
+    top: calc(100% - em);
+    
+/*     
+    Текст по центру, отже відраховувати left слід від центру заголовка, а не від його лівого краю:
+    - Візьми половину ширини Heading у Figma (для 768 це 728 / 2).
+    - Відніми її від X підкреслення (348). Результат може бути від'ємним.
+    - Подели на font-size кадру (54). Це зсув в em від центру.
+    - У left запиши «50% плюс цей зсув»: у CSS можна комбінувати відсотки та em в одному значенні, шукай функцію для обчислень, яку ти вже використовуєш у top.
+     */
+    
+    /*left:  728/2=px
+    71.6-144=-72.4/36=-2,011em */
+
+     /*top: height заголовка:  (1 рядки заголовка) *  (шрифт для заголовка для 1920) * 1,2 (line-height для шрифта) = рх
+  теперішній top: px
+  поправка:  -  = -рх/ = -em  
+}*/

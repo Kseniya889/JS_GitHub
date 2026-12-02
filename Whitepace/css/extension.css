@@ -1,0 +1,129 @@
+/* =====EXTENSION===== */
+
+.extension {
+  background-color: var(--color-primary-dark);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+
+  /* padding: 140px 0; */
+  padding-block: clamp(5.556rem, 1.111rem + 10.417vw, 7.778rem); /*1152-140px, 768 - 100px*/
+}
+
+.extension .container-m {
+  display: flex;
+  align-items: center;
+  gap: 5.44rem; /*98px/18*/
+  justify-content: space-between;
+}
+
+.extension__descr {
+  flex: 64 1 22.144rem;
+  /* width for 1440 - width for 1152: 592px-528=64*/
+
+  display: flex;
+  align-items: flex-start;
+}
+
+.extension__img {
+  flex: 227 1 0;
+  /* width for 1440 - width for 1152: 686px-459=227*/
+  aspect-ratio: 686/479; /*for 1440 w/h*/
+  max-width: 686px;
+}
+
+/* .extension__title {
+  font-size: clamp(2rem, 1.429rem + 3.214vw, 4rem); Один плавний розмір на всі екрани: 36px на 320 → 72px на 1440
+} */
+
+.extension__accent::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: url(../images/svg/extsn_textunderline.svg) center/100% 100% no-repeat;
+  width: 5.806em; /*418/72*/
+  height: 0.26em; /*18.69/72*/
+  /* inset: calc(100% - 0.4em) 0 auto; */
+
+  left: -0.418em;
+  /* figma x для підкреслення = 212px, 
+
+      спочатку виділити потрібний h2 elements devtools
+        $0.querySelector('span').getBoundingClientRect().left - $0.getBoundingClientRect().left = 242.0625px
+
+      212-242.0625 = -30.0625px
+      font-size=72px;
+      - 30,0625/72=- 0,418em*/
+
+  top: 0.98em; /*70.5/72*/
+}
+
+.btn--extension {
+  font-family: var(--font-third);
+  letter-spacing: normal;
+}
+
+/* ================ */
+
+@media (max-width: 1024px) {
+  .extension {
+    padding-block: clamp(4.444rem, 3.651rem + 4.464vw, 5.556rem); /*768-100px, 320 - 80px*/
+  }
+
+  .extension .container-m {
+    flex-direction: column;
+    text-align: center;
+    gap: 3.33rem;
+    /* padding-inline: 12px; */
+  }
+
+  .extension__descr,
+  .extension__img {
+    flex: none;
+    align-items: center;
+  }
+
+  .extension__img {
+    width: 100%;
+    max-width: 557px;
+  }
+
+  .extension__accent::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background: url(../images/svg/extsn_textunderline_768.svg) center/100% 100% no-repeat;
+    width: 6.04em; /*326/54*/
+    height: 0.52em; /*28,28/54*/
+
+    left: calc(50% - 0.78em);
+    /* width extension__descr 704/2 = 352px
+  x element = 394px
+  352-394/54=0.78em */
+
+    top: 0.8em; /*43.33/54*/
+  }
+}
+
+/* 
+@media (max-width: 1220px) {
+  .extension__descr {
+    max-width: 528px;
+  }
+
+  .extension__img {
+    width: 42.19%; 459 від 1088 (ширина контенту на 1152)
+  }
+
+  .extension__title {
+    font-size: 64px;
+  }
+
+  .extension__title::after {
+    background-image: url(../images/svg/extsn_element_1152.svg);
+    width: 370.6px;
+    height: 43.9px;
+    left: 153px;
+    top: 55.2px;
+  }
+} */

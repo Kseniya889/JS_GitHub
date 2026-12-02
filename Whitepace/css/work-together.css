@@ -1,0 +1,104 @@
+/* =====WORK-TOGETHER===== */
+.work-together {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-bottom: clamp(4.444rem, 3.492rem + 5.357vw, 7.778rem); /*1440 - 160px, 320 - 80px*/
+}
+
+.work-together .container-m {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 1440 - 100px, 1152 - 33px */
+  gap: clamp(1.833rem, -26.389rem + 44.097vw, 8.889rem);
+}
+
+.work-together__descr {
+  flex: 633 1 0;
+
+  /* width for 1440: 633px*/
+
+  display: flex;
+  align-items: flex-start;
+}
+
+.work-together__img {
+  flex: 583 1 0;
+  /* width img 583px */
+  max-width: 710px; /*(max для 1920 img)*/
+
+  background: url(../images/svg/work_together_image.svg) center/contain no-repeat;
+  aspect-ratio: 583/543;
+}
+
+.work-together__title {
+  font-size: clamp(2rem, 1.429rem + 3.214vw, 4rem); /* Один плавний розмір на всі екрани: 36px на 320 → 72px на 1440 */
+}
+
+.work-together__accent::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: url(../images/svg/wt_textunderline.svg) center/100% 100% no-repeat;
+  left: 0.239em;
+
+  /* figma x для підкреслення = 214.56px, 
+
+const h = document.querySelector('.work-together__title');
+const s = h.querySelector('span');
+s.getBoundingClientRect().left - h.getBoundingClientRect().left = 197.35px
+
+  214.56-197.35 = 17,21px
+  font-size=72px;
+  17,21/72=0,239em */
+
+  top: 0.906em;
+  /* 65.23/72=0.906em */
+
+  width: 4.639em; /*334/72 = 4.639em*/
+
+  /* inset: calc(100% - 0.4em) 0 auto; top | left+right | bottom */
+  /* left: 0;
+  right: 0; */
+
+  height: 0.355em; /*25,55/72*/
+}
+
+/* ======================= */
+
+@media (min-width: 1920px) {
+  .work-together__img {
+    flex-grow: 710;
+  }
+
+  .work-together__descr {
+    flex-grow: 670;
+  }
+  .work-together .container-m {
+    gap: 5.556rem; /*100px*/
+  }
+}
+
+@media (max-width: 900px) {
+  .work-together .container-m {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: clamp(3.333rem, 1.746rem + 8.929vw, 5.556rem); /*768 - 100px, 320 - 60px*/
+  }
+
+  .work-together__descr,
+  .work-together__img {
+    flex: none;
+    align-items: center;
+  }
+
+  .work-together__img {
+    width: 100%;
+    max-width: 454px;
+  }
+
+  .work-together__descr {
+    max-width: none;
+  }
+}
